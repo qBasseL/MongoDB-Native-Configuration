@@ -10,9 +10,16 @@ const bootstrap = async () => {
     return res.status(404).json({ Message: "Invalid Routing" });
   });
 
+  app.use((err, req, res, next) => {
+    const status = err.cause?.status ?? 500;
+    return res.status(status).json({
+      Message: err.message,
+    });
+  });
+
   app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
-  })
+  });
 };
 
 export default bootstrap;
