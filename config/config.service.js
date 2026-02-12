@@ -12,3 +12,5 @@ console.log({NODE_ENV, path: envPath[NODE_ENV]});
 config({ path: resolve(`./config/${envPath[NODE_ENV]}`) });
 
 export const PORT = process.env.PORT
+export const DB_NAME = process.env.DB_NAME
+export const DB_URI = process.env.DB_URI
