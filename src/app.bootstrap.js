@@ -1,12 +1,15 @@
 import express from "express";
-import { PORT } from "../config/config.service.js";
+import { DB_URI, PORT } from "../config/config.service.js";
 import { authenticateDB } from "./DB/db.connection.js";
+import { authRouter } from "./modules/index.js";
 
 const bootstrap = async () => {
   const app = express();
 
   app.use(express.json());
   await authenticateDB()
+
+  app.use('/auth', authRouter)
 
   app.use("{/*dummy}", (req, res, next) => {
     return res.status(404).json({ Message: "Invalid Routing" });
